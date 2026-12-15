@@ -97,3 +97,15 @@ Example invocation:
 ``` bash
 ./example -v --iterations=10 ./images/example.png png
 ```
+## Building
+
+Ahoy builds with CMake:
+
+``` bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build
+```
+
+To use Ahoy from another CMake project, add it with `FetchContent` or install it and use
+`find_package(ahoy)`, then link against `ahoy::ahoy`.

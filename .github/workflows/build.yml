@@ -10,17 +10,22 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            compiler: g++
+          - os: ubuntu-24.04
+            compiler: clang++
+          - os: macos-latest
+            compiler: clang++
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-      # Bazel version comes from .bazelversion (2.1.0).
-      - uses: bazel-contrib/setup-bazel@0.19.1
-        with:
-          bazelisk-version: 1.x
-          bazelisk-cache: true
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
       - name: Build
-        run: bazel build ...
+        run: cmake --build build
       - name: Test
-        run: bazel test ...
+        run: ctest --test-dir build --output-on-failure

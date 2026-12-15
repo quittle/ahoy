@@ -11,7 +11,6 @@
 namespace {
 
 const char kValue[] = "value";
-const char kValue2[] = "value 2";
 
 bool consume(const ahoy::Parameter& parameter, std::vector<std::string> args) {
     return static_cast<long>(args.size()) == parameter.consume(args);
@@ -34,13 +33,10 @@ TEST(Parameter, Types) {
     TYPE_TEST(unsigned char);
     TYPE_TEST(short);
     TYPE_TEST(unsigned short);
-    TYPE_TEST(ushort);
     TYPE_TEST(int);
     TYPE_TEST(unsigned int);
-    TYPE_TEST(uint);
     TYPE_TEST(long);
     TYPE_TEST(unsigned long);
-    TYPE_TEST(ulong);
     TYPE_TEST(long long);
     TYPE_TEST(unsigned long long);
     TYPE_TEST(float);
