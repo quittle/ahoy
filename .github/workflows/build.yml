@@ -10,13 +10,13 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
-      # Bazel version comes from .bazelversion (2.1.0).
-      - uses: bazel-contrib/setup-bazel@0.19.1
+      # Bazel version comes from .bazelversion.
+      - uses: bazel-contrib/setup-bazel@0.19.2
         with:
           bazelisk-version: 1.x
           bazelisk-cache: true

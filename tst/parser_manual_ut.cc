@@ -7,12 +7,6 @@
 
 // These tests require manual intervention to run.
 
-namespace {
-
-const char kName[] = "name";
-
-} // namespace
-
 namespace ahoy {
 
 // To test, uncomment each line individually to verify static_asserts will cause build errors
@@ -23,9 +17,9 @@ TEST(Parser_ManualTest, FlagRequired_StaticAssertFailure) {
     EXPECT_FALSE(param);
 
     // Parser().AddNamedParam(&param, Flag(), Required());
-    // Parser().AddNamedParam(&param, Flag(), Name(kName), Required());
+    // Parser().AddNamedParam(&param, Flag(), Name("name"), Required());
     // Parser().AddNamedParam(&param, Required(), Flag());
-    // Parser().AddNamedParam(&param, Required(), Name(kName), Flag());
+    // Parser().AddNamedParam(&param, Required(), Name("name"), Flag());
 }
 
 } // namespace ahoy

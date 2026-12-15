@@ -1,6 +1,7 @@
 # Copyright (c) 2016, 2018 Dustin Toff
 # Licensed under Apache License v2.0
 
+load("@rules_cc//cc:defs.bzl", "cc_library")
 load(":internal.bzl", "CC_WARNINGS")
 
 AHOY_HEADERS = glob(["include/**/*.h"])

@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Dustin Toff
+# Licensed under Apache License v2.0
+
+module(
+    name = "ahoy",
+    version = "2.0.0",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.30")
+bazel_dep(name = "googletest", version = "1.18.0.bcr.1", dev_dependency = True)

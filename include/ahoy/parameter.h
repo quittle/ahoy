@@ -47,11 +47,11 @@ class OptionChecker {
 
 #define _AHOY_PARAMETER_CTR(PointerType, InternalType) \
     template<class ...Options> \
-    explicit Parameter(PointerType* storage, Options... options) { \
-        OptionChecker<Options...>{}; \
+    explicit Parameter(PointerType* storage, Options... options) \
+        : storage_(storage), fp_(), current_options_(), next_options_() { \
+        (void)OptionChecker<Options...>{}; \
         fp_.type(InternalType); \
         BuildFormalNamedParameter(&fp_, options...); \
-        storage_ = storage; \
     }
 
 namespace ahoy {
@@ -63,21 +63,24 @@ typedef long long size_t;
 
 class Parameter {
    public:
-    _AHOY_PARAMETER_CTR(bool, internal::Type::BOOL);
-    _AHOY_PARAMETER_CTR(char, internal::Type::CHAR);
-    _AHOY_PARAMETER_CTR(unsigned char, internal::Type::U_CHAR);
-    _AHOY_PARAMETER_CTR(short, internal::Type::SHORT);
-    _AHOY_PARAMETER_CTR(unsigned short, internal::Type::U_SHORT);
-    _AHOY_PARAMETER_CTR(int, internal::Type::INT);
-    _AHOY_PARAMETER_CTR(unsigned int, internal::Type::U_INT);
-    _AHOY_PARAMETER_CTR(long, internal::Type::LONG);
-    _AHOY_PARAMETER_CTR(unsigned long, internal::Type::U_LONG);
-    _AHOY_PARAMETER_CTR(long long, internal::Type::LONG_LONG);
-    _AHOY_PARAMETER_CTR(unsigned long long, internal::Type::U_LONG_LONG);
-    _AHOY_PARAMETER_CTR(float, internal::Type::FLOAT);
-    _AHOY_PARAMETER_CTR(double, internal::Type::DOUBLE);
-    _AHOY_PARAMETER_CTR(long double, internal::Type::LONG_DOUBLE);
-    _AHOY_PARAMETER_CTR(std::string, internal::Type::STRING);
+    _AHOY_PARAMETER_CTR(bool, internal::Type::BOOL)
+    _AHOY_PARAMETER_CTR(char, internal::Type::CHAR)
+    _AHOY_PARAMETER_CTR(unsigned char, internal::Type::U_CHAR)
+    _AHOY_PARAMETER_CTR(short, internal::Type::SHORT)
+    _AHOY_PARAMETER_CTR(unsigned short, internal::Type::U_SHORT)
+    _AHOY_PARAMETER_CTR(int, internal::Type::INT)
+    _AHOY_PARAMETER_CTR(unsigned int, internal::Type::U_INT)
+    _AHOY_PARAMETER_CTR(long, internal::Type::LONG)
+    _AHOY_PARAMETER_CTR(unsigned long, internal::Type::U_LONG)
+    _AHOY_PARAMETER_CTR(long long, internal::Type::LONG_LONG)
+    _AHOY_PARAMETER_CTR(unsigned long long, internal::Type::U_LONG_LONG)
+    _AHOY_PARAMETER_CTR(float, internal::Type::FLOAT)
+    _AHOY_PARAMETER_CTR(double, internal::Type::DOUBLE)
+    _AHOY_PARAMETER_CTR(long double, internal::Type::LONG_DOUBLE)
+    _AHOY_PARAMETER_CTR(std::string, internal::Type::STRING)
+
+    Parameter(const Parameter&) = default;
+    Parameter& operator=(const Parameter&) = default;
 
     virtual ~Parameter();
 
