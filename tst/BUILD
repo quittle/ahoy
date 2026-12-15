@@ -1,6 +1,7 @@
 # Copyright (c) 2018 Dustin Toff
 # Licensed under Apache License v2.0
 
+load("@rules_cc//cc:defs.bzl", "cc_test")
 load("//:internal.bzl", "CC_WARNINGS")
 
 cc_test(
@@ -10,6 +11,6 @@ cc_test(
     copts = CC_WARNINGS,
     deps = [
         "//:ahoy_internal",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
