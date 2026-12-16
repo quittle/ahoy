@@ -5,5 +5,5 @@
 test --test_output=all
 test --cache_test_results=no
 test --test_timeout=1
-build --cxxopt=-std=c++17
+build --cxxopt=-std=c++23
 build --features=external_include_paths
