@@ -70,35 +70,35 @@ template<typename T>
 bool Assign(void * const pointer, const ahoy::internal::Type type, const T& value) {
     switch (type) {
         case ahoy::internal::Type::BOOL:
-            return AssignBool((bool*) pointer, value);
+            return AssignBool(static_cast<bool*>(pointer), value);
         case ahoy::internal::Type::CHAR:
-            return AssignChar((char*) pointer, value);
+            return AssignChar(static_cast<char*>(pointer), value);
         case ahoy::internal::Type::U_CHAR:
-            return AssignUChar((unsigned char*) pointer, value);
+            return AssignUChar(static_cast<unsigned char*>(pointer), value);
         case ahoy::internal::Type::SHORT:
-            return AssignShort((short*) pointer, value);
+            return AssignShort(static_cast<short*>(pointer), value);
         case ahoy::internal::Type::U_SHORT:
-            return AssignUShort((unsigned short*) pointer, value);
+            return AssignUShort(static_cast<unsigned short*>(pointer), value);
         case ahoy::internal::Type::INT:
-            return AssignInt((int*) pointer, value);
+            return AssignInt(static_cast<int*>(pointer), value);
         case ahoy::internal::Type::U_INT:
-            return AssignUInt((unsigned int*) pointer, value);
+            return AssignUInt(static_cast<unsigned int*>(pointer), value);
         case ahoy::internal::Type::LONG:
-            return AssignLong((long*) pointer, value);
+            return AssignLong(static_cast<long*>(pointer), value);
         case ahoy::internal::Type::U_LONG:
-            return AssignULong((unsigned long*) pointer, value);
+            return AssignULong(static_cast<unsigned long*>(pointer), value);
         case ahoy::internal::Type::LONG_LONG:
-            return AssignLongLong((long long*) pointer, value);
+            return AssignLongLong(static_cast<long long*>(pointer), value);
         case ahoy::internal::Type::U_LONG_LONG:
-            return AssignULongLong((unsigned long long*) pointer, value);
+            return AssignULongLong(static_cast<unsigned long long*>(pointer), value);
         case ahoy::internal::Type::FLOAT:
-            return AssignFloat((float*) pointer, value);
+            return AssignFloat(static_cast<float*>(pointer), value);
         case ahoy::internal::Type::DOUBLE:
-            return AssignDouble((double*) pointer, value);
+            return AssignDouble(static_cast<double*>(pointer), value);
         case ahoy::internal::Type::LONG_DOUBLE:
-            return AssignLongDouble((long double*) pointer, value);
+            return AssignLongDouble(static_cast<long double*>(pointer), value);
         case ahoy::internal::Type::STRING:
-            return AssignString((std::string*) pointer, value);
+            return AssignString(static_cast<std::string*>(pointer), value);
         default:
             return false;
     }

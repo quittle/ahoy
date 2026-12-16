@@ -83,7 +83,7 @@ bool AssignUChar(unsigned char * const pointer, const std::string& value) {
         return false;
     }
 
-    *pointer = value[0];
+    *pointer = static_cast<unsigned char>(value[0]);
     return true;
 }
 
@@ -97,7 +97,7 @@ bool AssignShort(short * const pointer, const std::string& value) {
         int int_value;
         if (assign(&std::stoi, &int_value, value) &&
                 int_value <= SHRT_MAX && int_value >= SHRT_MIN) {
-            *pointer = int_value;
+            *pointer = static_cast<short>(int_value);
             return true;
         }
         return false;
@@ -117,7 +117,7 @@ bool AssignUShort(unsigned short * const pointer, const std::string& value) {
     try {
         unsigned long ulong_value;
         if (assign(&std::stoul, &ulong_value, value) && ulong_value <= USHRT_MAX) {
-            *pointer = ulong_value;
+            *pointer = static_cast<unsigned short>(ulong_value);
             return true;
         }
         return false;
@@ -152,7 +152,7 @@ bool AssignUInt(uint * const pointer, const std::string& value) {
     try {
         unsigned long ulong_value;
         if (assign(&std::stoul, &ulong_value, value) && ulong_value <= UINT_MAX) {
-            *pointer = ulong_value;
+            *pointer = static_cast<uint>(ulong_value);
             return true;
         }
         return false;
