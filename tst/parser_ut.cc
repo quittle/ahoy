@@ -15,17 +15,17 @@ const char kValue[] = "value";
 const char kValue2[] = "value 2";
 
 bool parse(const ahoy::Parser& parser, const std::vector<std::string>& args) {
-    const uint arg_len = args.size() + 1;
+    const std::size_t arg_len = args.size() + 1;
 
     const std::unique_ptr<const char*[]> array(new const char*[arg_len]);
 
     array[0] = kProgram;
 
-    for (uint i = 0; i < arg_len - 1; i++) {
+    for (std::size_t i = 0; i < arg_len - 1; i++) {
         array[i + 1] = args[i].c_str();
     }
 
-    return parser.Parse(arg_len, array.get());
+    return parser.Parse(static_cast<int>(arg_len), array.get());
 }
 
 } // namespace
@@ -85,7 +85,7 @@ TEST(Parser, GetCurrentOptions) {
     ASSERT_EQ(0, parser.current_options().size());
     parser.withOptions({});
     ASSERT_EQ(0, parser.current_options().size());
-    Parameter parameter((bool*) nullptr);
+    Parameter parameter(static_cast<bool*>(nullptr));
     parser.withOptions(parameter);
     const std::vector<Parameter>& parameters = parser.current_options();
     ASSERT_EQ(1, parameters.size());

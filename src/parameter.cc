@@ -56,7 +56,7 @@ internal::size_t Parameter::consume(const std::vector<std::string>& args, intern
         return -1;
     };
 
-    const internal::size_t args_available = args.size() - start;
+    const internal::size_t args_available = static_cast<internal::size_t>(args.size()) - start;
 
     if (args_available <= 0) {
         return -1;
@@ -71,13 +71,13 @@ internal::size_t Parameter::consume(const std::vector<std::string>& args, intern
                 return -1;
             }
         } else {
-            if (!Assign(storage_, fp_.type(), args[start])) {
+            if (!Assign(storage_, fp_.type(), args[static_cast<std::size_t>(start)])) {
                 return -1;
             }
         }
         consumed = 1;
     } else {
-        const std::string& arg = args[start];
+        const std::string& arg = args[static_cast<std::size_t>(start)];
 
         const std::set<std::string>& forms = fp_.forms();
         if (forms.count(arg)) {
@@ -87,7 +87,7 @@ internal::size_t Parameter::consume(const std::vector<std::string>& args, intern
                 }
                 consumed = 1;
             } else if (args_available >= 2) {
-                if (!Assign(storage_, fp_.type(), args[start + 1])) {
+                if (!Assign(storage_, fp_.type(), args[static_cast<std::size_t>(start + 1)])) {
                     return -1;
                 }
                 consumed = 2;

@@ -43,13 +43,13 @@
     EXPECT_TRUE(assignmentFunc(&value, std::string("1234"))); \
     EXPECT_EQ(1234, value)
 
-#define EXPECT_ASSIGN_SUCCESS_DECIMAL(assignmentFunc, value) \
+#define EXPECT_ASSIGN_SUCCESS_DECIMAL(assignmentFunc, value, expected) \
     EXPECT_TRUE(assignmentFunc(&value, std::string("0.0"))); \
     EXPECT_EQ(0, value); \
     EXPECT_TRUE(assignmentFunc(&value, std::string("1.23"))); \
-    ASSERT_FLOAT_EQ(1.23, value); \
+    EXPECT_EQ(expected, value); \
     EXPECT_TRUE(assignmentFunc(&value, std::string("-1.23"))); \
-    ASSERT_FLOAT_EQ(-1.23, value)
+    EXPECT_EQ(-expected, value)
 
 #define EXPECT_ASSIGN_FAILURE_UNSIGNED(assignmentFunc, value) \
     EXPECT_FALSE(assignmentFunc(&value, std::string("-1"))); \
@@ -232,7 +232,7 @@ TEST(Assign, Float_Success) {
     float f(0);
     EXPECT_ASSIGN_SUCCESS(AssignFloat, f);
     EXPECT_ASSIGN_SUCCESS_REGULAR(AssignFloat, f);
-    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignFloat, f);
+    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignFloat, f, 1.23f);
 }
 
 TEST(Assign, Float_Failure) {
@@ -244,7 +244,7 @@ TEST(Assign, Double_Success) {
     double d(0);
     EXPECT_ASSIGN_SUCCESS(AssignDouble, d);
     EXPECT_ASSIGN_SUCCESS_REGULAR(AssignDouble, d);
-    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignDouble, d);
+    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignDouble, d, 1.23);
 }
 
 TEST(Assign, Double_Failure) {
@@ -256,7 +256,7 @@ TEST(Assign, LongDouble_Success) {
     long double ld(0);
     EXPECT_ASSIGN_SUCCESS(AssignLongDouble, ld);
     EXPECT_ASSIGN_SUCCESS_REGULAR(AssignLongDouble, ld);
-    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignLongDouble, ld);
+    EXPECT_ASSIGN_SUCCESS_DECIMAL(AssignLongDouble, ld, 1.23L);
 }
 
 TEST(Assign, LongDouble_Failure) {
