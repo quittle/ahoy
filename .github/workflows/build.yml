@@ -5,7 +5,7 @@ name: Build
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-matrix:
     name: build (${{ matrix.os }}, ${{ matrix.compiler }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -49,3 +49,10 @@ jobs:
         run: bazel build ...
       - name: Test
         run: bazel test ...
+  build:
+    name: build
+    needs: build-matrix
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.build-matrix.result }}" = "success"
